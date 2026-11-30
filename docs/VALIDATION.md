@@ -36,7 +36,7 @@ La répétition MaaS en simulation CPU a validé les appels autorisés **HTTP 20
 
 ## Contrôles locaux et GitHub
 
-Cinq tests couvrent la préservation des champs injectés par les webhooks, la stabilité des secrets, la protection contre une modification concurrente et la réutilisation des pipelines/exécutions, y compris après un échec et avec plusieurs pages de résultats.
+Les cinq tests initiaux couvrent la préservation des champs injectés par les webhooks, la stabilité des secrets, la protection contre une modification concurrente et la réutilisation des pipelines/exécutions, y compris après un échec et avec plusieurs pages de résultats. Deux tests ajoutés le 30 novembre vérifient la réutilisation du Playground et la conservation d’une configuration utilisant un autre modèle.
 
 Les contrôles vérifient également la syntaxe Python/Bash, la lecture JSON/YAML, les notebooks sans sorties et les motifs de secrets. Avant publication, les fichiers sélectionnés et le texte du PDF ont été comparés aux identifiants privés connus de la préparation : aucune correspondance. Les journaux bruts et fichiers d’accès sont exclus du dépôt.
 
@@ -44,8 +44,26 @@ Après réorganisation des guides, un contrôle supplémentaire vérifie les che
 
 ## Limites de cette validation
 
-L’installation prédictive a été testée dans **un projet neuf sur le cluster disponible**. MaaS a été réappliqué sur sa plateforme déjà installée. La commande complète n’a pas encore été testée sur un troisième cluster entièrement neuf : les catalogues, certificats, registres, capacités et fournisseur d’identité peuvent y demander un ajustement.
+Lors de la validation initiale des 17 et 18 novembre, l’installation prédictive a été testée dans **un projet neuf sur le cluster disponible** et MaaS réappliqué sur sa plateforme déjà installée. Le test du 30 novembre ci-dessous complète cette validation sur une nouvelle sandbox. Les catalogues, certificats, registres, capacités et fournisseur d’identité peuvent toujours demander un ajustement sur une autre cible.
 
 La cible attend OpenShift AI 3.5 déjà installé, une StorageClass par défaut et le profil matériel `default-profile`. Les scripts MaaS utilisent les noms standards `default-dsc` et `default-dsci`. Les images et les adresses de la cible sont découvertes au lancement.
 
 Le script ne présente pas la simulation MaaS comme une véritable génération LLM. Le service prédictif reste interne, sans authentification supplémentaire dans ce projet de démonstration. S4 et le dimensionnement ne constituent pas une architecture de production.
+
+## Nouvelle sandbox — 30 novembre 2026
+
+**Cible : OpenShift AI 3.5.4 / OpenShift 4.20.46.** OpenShift AI et un Llama actif sur l’unique GPU étaient présents. Les ressources des démos ventes et MaaS ont été créées depuis le dépôt ; le Llama a été conservé.
+
+Le premier lancement s’est arrêté car le Cluster Observability Operator a dépassé le délai initial de trois minutes, puis est devenu prêt. L’attente des opérateurs de suivi et de leur initialisation est désormais bornée à dix minutes. La même commande a ensuite repris l’installation avec succès.
+
+Résultats observés :
+
+- **Ventes :** projet, connexion S3, workbench, serveur de pipelines et service OpenVINO prêts. Les 9 cellules de code du notebook 01 et les 5 du notebook 03 ont été exécutées sans erreur dans le workbench. Les résultats ont été conservés dans les notebooks du cluster ; les sources Git restent sans sorties.
+- **Prédiction :** appel réel depuis l’atelier, **217 glaces avec promotion**, **172 sans promotion**. Les deux exécutions de pipeline sont **SUCCEEDED**.
+- **Génératif :** Playground créé via l’API du dashboard pour le Llama existant. Le prompt du guide a reçu une réponse **HTTP 201** de l’API du dashboard, contenant correctement les deux quantités. La formulation reste à relire. La commande séparée `generatif/preparer.py` retrouve le Playground sans remplacer sa configuration.
+- **MaaS :** connexion OAuth réelle avec `demo-user`, deux clés créées pour ses souscriptions et conservées uniquement localement, avec une durée de 24 heures. Appel autorisé **200**, retrait temporaire des droits **403**, droits restaurés **200**, petit quota **429**. La vérification complète de gouvernance a réussi.
+- **Suivi :** tableau Perses installé, compteurs d’appels et de tokens collectés. Le service MaaS reste un simulateur CPU ; ces réponses ne proviennent pas de Llama.
+
+La préparation complète a ensuite été relancée avec `--avec-exemples`, suivie de la commande du Playground. Les instantanés avant/après confirment les mêmes UID et compteurs de redémarrage des pods, les mêmes volumes et empreintes de secrets dans les projets ventes, MaaS, Llama et l’infrastructure MaaS. Les identifiants du pipeline, de sa version, de l’expérience et des deux exécutions sont restés identiques. Llama conserve aussi le pod et les compteurs de redémarrage observés avant toute installation.
+
+Cette validation porte sur les services et leurs API, l’exécution des notebooks et les pipelines. Elle ne constitue pas une répétition visuelle de tous les écrans du dashboard. Le script principal ne déploie toujours pas de LLM sur GPU ; `generatif/preparer.py` prépare uniquement le Playground autour d’un modèle déjà prêt.

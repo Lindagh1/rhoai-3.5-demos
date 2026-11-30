@@ -53,6 +53,6 @@ Les variantes GPU sont dans `maas/avance/` ; les supports anciens sont dans `doc
 
 ## Jusqu’où va cette démo ?
 
-Le kit a été validé sur **OpenShift AI 3.5.3 / OpenShift 4.20.46**. Il s’appuie sur la documentation officielle 3.5, citée dans chaque parcours. Les [résultats de validation](docs/VALIDATION.md) précisent les tests effectués et leurs limites.
+Le kit a été validé sur **OpenShift AI 3.5.3 puis 3.5.4 / OpenShift 4.20.46**. Il s’appuie sur la documentation officielle 3.5, citée dans chaque parcours. Les [résultats de validation](docs/VALIDATION.md) précisent les tests effectués et leurs limites.
 
 Pour compléter la présentation, consulter [les fonctions actives et les ajouts pertinents](docs/ETAT-PLATEFORME-PRESENTATION.md), notamment le registre de modèles et MLflow. Ces ajouts restent à préparer ; ils ne font pas partie de l’installation automatique actuelle.

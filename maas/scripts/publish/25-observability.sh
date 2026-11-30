@@ -31,7 +31,8 @@ echo "=============================================="
 # --- 1. Cluster Observability Operator ---
 info "Ensuring Cluster Observability Operator (COO)"
 oc apply -f manifests/observability/cluster-observability-operator.yaml >/dev/null
-for i in $(seq 1 18); do
+# On a fresh cluster, catalog resolution and first image pulls can exceed 3 min.
+for i in $(seq 1 60); do
   CSV=$(oc get sub cluster-observability-operator -n openshift-cluster-observability-operator -o jsonpath='{.status.installedCSV}' 2>/dev/null || true)
   if [[ -n "$CSV" ]]; then
     PHASE=$(oc get csv "$CSV" -n openshift-cluster-observability-operator -o jsonpath='{.status.phase}' 2>/dev/null || true)
@@ -46,7 +47,7 @@ ok "Cluster Observability Operator: $PHASE"
 # --- 2. OpenTelemetry Collector operator ---
 info "Ensuring Red Hat build of OpenTelemetry operator"
 oc apply -f manifests/observability/opentelemetry-operator.yaml >/dev/null
-for _ in $(seq 1 18); do
+for _ in $(seq 1 60); do
   CSV=$(oc get sub opentelemetry-product -n openshift-opentelemetry-operator -o jsonpath='{.status.installedCSV}' 2>/dev/null || true)
   if [[ -n "$CSV" ]]; then
     PHASE=$(oc get csv "$CSV" -n openshift-opentelemetry-operator -o jsonpath='{.status.phase}' 2>/dev/null || true)
@@ -104,9 +105,9 @@ else
 fi
 
 # --- Wait for DSCInitialization Ready ---
-info "Waiting for DSCInitialization Ready=True (up to 3 min)..."
+info "Waiting for DSCInitialization Ready=True (up to 10 min)..."
 READY=""
-for _ in $(seq 1 18); do
+for _ in $(seq 1 60); do
   READY=$(oc get dscinitialization default-dsci -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null || true)
   [[ "$READY" == "True" ]] && break
   sleep 10

@@ -83,7 +83,7 @@ make call
 
 - Les ventes répondent dans le formulaire et les deux pipelines ont réussi.
 - La clé MaaS permet un appel ; les métriques apparaissent après leur collecte.
-- Pour inclure le génératif, un LLM compatible et son Playground doivent être disponibles : suivre le [parcours génératif](../generatif/README.md). Le setup ne les recrée pas.
+- Pour inclure le génératif, un LLM compatible doit déjà être disponible. Avec le Llama standard de la sandbox, lancer séparément `python3 generatif/preparer.py` après le setup pour préparer son Playground. Le [parcours génératif](../generatif/README.md) précise les prérequis et les autres noms possibles ; le setup ne déploie pas le LLM.
 
 Ouvrir ensuite le [déroulé de présentation de 20 minutes](PRESENTER-OPENSHIFT-AI-3.5.md).
 

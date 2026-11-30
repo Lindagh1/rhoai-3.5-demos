@@ -32,4 +32,4 @@ Repartir du [guide de démarrage](DEMARRER.md) dans un nouveau clone. Les volume
 
 ## Ce qui a été vérifié
 
-Voir les [résultats et limites de validation](VALIDATION.md). La relance a été testée sur le cluster disponible, et les ventes dans un projet neuf. Une installation complète sur un troisième cluster entièrement neuf reste à valider.
+Voir les [résultats et limites de validation](VALIDATION.md). Après les premiers tests sur 3.5.3, les deux démos ont été installées sur une nouvelle sandbox 3.5.4 le 30 novembre 2026. OpenShift AI et Llama y étaient déjà installés ; les ressources propres aux démos ont été créées par le kit.

@@ -12,6 +12,7 @@ Le parcours principal doit rester facile à rejouer : **ventes sur CPU, généra
 - **Pipeline :** `ventes/pipelines/pipeline_ventes.py`, qui compile `ventes/pipeline_ventes.yaml`.
 - **Publication du modèle prédictif :** `ventes/scripts/exporter_modele.py` est la source ; `ventes/exporter_modele.py` en est une copie livrée au notebook.
 - **Préparation :** `setup.sh`, `scripts/`, `ventes/scripts/preparer.py` et `maas/scripts/`.
+- **Playground pour un modèle existant :** `generatif/preparer.py`, commande séparée qui conserve les configurations existantes.
 - **Ressources OpenShift :** `ventes/manifests/` et `maas/manifests/`.
 
 Les noms et chemins des notebooks sont conservés pour les installations existantes. **01 : apprendre → 02 : passer dans Pipelines → 03 : utiliser le modèle.** Il n’y a pas de notebook 02.

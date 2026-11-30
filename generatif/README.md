@@ -12,6 +12,18 @@ Cette partie utilise une **génération réelle**, validée avec le Llama exista
 
 Le [Playground est Technology Preview en 3.5](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/experimenting_with_models_in_the_gen_ai_playground/playground-overview_rhoai-user). Vérifier une réponse avant le direct. Si le service n’est pas prêt, présenter le principe sans annoncer une démonstration générative fonctionnelle.
 
+### Préparer le Playground avec un Llama déjà présent
+
+Après `./setup.sh`, avec la même connexion administrateur, lancer depuis la racine :
+
+```bash
+python3 generatif/preparer.py
+```
+
+La commande utilise le modèle existant `my-first-model/llama-32-3b-instruct` : elle ne télécharge pas un nouveau LLM et ne réserve pas de GPU supplémentaire. Elle crée le Playground via l’API du dashboard, attend son démarrage et conserve une configuration déjà présente. Si le Playground utilise d’autres modèles, elle s’arrête sans les remplacer.
+
+Pour d’autres noms : `python3 generatif/preparer.py --project mon-projet --model mon-modele`. Le modèle doit déjà être **Ready** et le composant OGX activé par la préparation MaaS. Cette commande séparée a été vérifiée sur OpenShift AI 3.5.4 ; le setup principal reste limité aux deux démos CPU.
+
 ## Les gestes à montrer
 
 1. Ouvrir **Gen AI studio → Playground**, choisir le projet et le modèle disponibles. Sur la plateforme de répétition : `my-first-model`, puis le modèle contenant `llama-32-3b-instruct`.
