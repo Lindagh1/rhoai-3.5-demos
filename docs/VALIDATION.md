@@ -67,3 +67,18 @@ Résultats observés :
 La préparation complète a ensuite été relancée avec `--avec-exemples`, suivie de la commande du Playground. Les instantanés avant/après confirment les mêmes UID et compteurs de redémarrage des pods, les mêmes volumes et empreintes de secrets dans les projets ventes, MaaS, Llama et l’infrastructure MaaS. Les identifiants du pipeline, de sa version, de l’expérience et des deux exécutions sont restés identiques. Llama conserve aussi le pod et les compteurs de redémarrage observés avant toute installation.
 
 Cette validation porte sur les services et leurs API, l’exécution des notebooks et les pipelines. Elle ne constitue pas une répétition visuelle de tous les écrans du dashboard. Le script principal ne déploie toujours pas de LLM sur GPU ; `generatif/preparer.py` prépare uniquement le Playground autour d’un modèle déjà prêt.
+
+## Compte data scientist — 7 décembre 2026
+
+Le compte existant `demo-user` a été connecté réellement via OAuth. Le script `scripts/preparer-vue-utilisateur.py` partage les projets ventes et génératif avec son groupe `demo-team`, au niveau Contributor (`edit`). Une seconde exécution indique les deux liaisons de rôles inchangées.
+
+Avec le jeton personnel de ce compte, les vérifications ont confirmé :
+
+- accès aux trois projets `ventes-du-magasin`, `my-first-model` et `maas-demo` ;
+- accès en lecture et modification aux workbenches du projet ventes ; page JupyterLab obtenue avec son jeton : **HTTP 200** ;
+- liste des deux exécutions prédictives : **HTTP 200**, toutes deux **SUCCEEDED** ;
+- Playground **Ready**, modèles accessibles **HTTP 200**, nouvelle réponse générée **HTTP 201** ;
+- accès aux souscriptions MaaS `demo-quota` et `demo-low-quota`, au modèle simulé et à la configuration des clés : **HTTP 200** ;
+- refus des droits d'administration globale, de lecture des secrets `openshift-config` et de modification des permissions du projet ventes.
+
+Les clés MaaS du 30 novembre avaient expiré : aucune nouvelle clé n'a été créée lors de cette vérification. Le compte peut en créer depuis la console. Le navigateur ouvert conservait la session SSO administrateur ; la [fiche utilisateur](VUE-DATA-SCIENTIST.md) prévoit donc une fenêtre privée pour la connexion de présentation. Les contrôles ci-dessus utilisent l'identité réelle `demo-user` via les API, sans prétendre avoir répété visuellement tout son parcours.

@@ -81,6 +81,7 @@ make call
 
 ## 6. Répéter avant de présenter
 
+- Pour présenter les ventes et le Playground avec le même compte `demo-user`, préparer ses accès selon [la fiche data scientist](VUE-DATA-SCIENTIST.md#préparation-par-ladministrateur-une-fois-par-sandbox). MaaS lui est déjà accessible après le setup.
 - Les ventes répondent dans le formulaire et les deux pipelines ont réussi.
 - La clé MaaS permet un appel ; les métriques apparaissent après leur collecte.
 - Pour inclure le génératif, un LLM compatible doit déjà être disponible. Avec le Llama standard de la sandbox, lancer séparément `python3 generatif/preparer.py` après le setup pour préparer son Playground. Le [parcours génératif](../generatif/README.md) précise les prérequis et les autres noms possibles ; le setup ne déploie pas le LLM.

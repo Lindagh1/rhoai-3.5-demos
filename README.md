@@ -10,6 +10,7 @@
 
 - **J’ai une nouvelle sandbox** → [Installer les démos, pas à pas](docs/DEMARRER.md).
 - **Je dois présenter la plateforme** → [Le déroulé de 20 minutes](docs/PRESENTER-OPENSHIFT-AI-3.5.md) ou sa [fiche PDF](docs/guide-presentation-openshift-ai-3.5.pdf).
+- **Je veux la vue data scientist** → [Se connecter avec demo-user](docs/VUE-DATA-SCIENTIST.md).
 - **Je découvre le vocabulaire** → [Comprendre les mots de la démo](docs/COMPRENDRE.md).
 - **Je cherche un document précis** → [Le sommaire des guides](docs/README.md).
 

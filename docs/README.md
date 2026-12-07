@@ -10,6 +10,7 @@
 
 ## Présenter
 
+- [La vue data scientist avec demo-user](VUE-DATA-SCIENTIST.md) : connexion, mot de passe local et parcours utilisateur.
 - [Le déroulé de 20 minutes](PRESENTER-OPENSHIFT-AI-3.5.md) et sa [fiche PDF](guide-presentation-openshift-ai-3.5.pdf) : console, ventes, génératif et MaaS.
 - [Ventes : le parcours détaillé](../ventes/README.md), pour un atelier prédictif de 20 à 25 minutes.
 - [Génératif : la consigne et le Playground](../generatif/README.md), pour expliquer la prévision.
