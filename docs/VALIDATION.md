@@ -82,3 +82,18 @@ Avec le jeton personnel de ce compte, les vérifications ont confirmé :
 - refus des droits d'administration globale, de lecture des secrets `openshift-config` et de modification des permissions du projet ventes.
 
 Les clés MaaS du 30 novembre avaient expiré : aucune nouvelle clé n'a été créée lors de cette vérification. Le compte peut en créer depuis la console. Le navigateur ouvert conservait la session SSO administrateur ; la [fiche utilisateur](VUE-DATA-SCIENTIST.md) prévoit donc une fenêtre privée pour la connexion de présentation. Les contrôles ci-dessus utilisent l'identité réelle `demo-user` via les API, sans prétendre avoir répété visuellement tout son parcours.
+
+## Consommation visible — 8 décembre 2026
+
+Le service Limitador avait été recréé et n'exposait plus les compteurs de la précédente répétition. Deux nouvelles clés personnelles `demo-user`, valides 24 heures, ont été créées pour les deux souscriptions et conservées uniquement dans les fichiers privés locaux.
+
+Deux séquences `make traffic quota-test usage` ont produit :
+
+- quota normal : **10 appels HTTP 200, 275 tokens** ;
+- petit quota : **4 appels HTTP 200, 191 tokens**, puis **2 refus HTTP 429** au total.
+
+Les compteurs directs de Limitador et les requêtes Prometheus/Thanos ont confirmé ces valeurs. Le dashboard **MaaS démo** a été vérifié visuellement : **275 tokens**, **10 appels autorisés**, **2 appels refusés**, avec une courbe de consommation alimentée pour les deux souscriptions. Les titres précisent désormais le quota concerné et le mode de simulation CPU.
+
+Une requête de repli affiche zéro avant le premier appel uniquement si la collecte Limitador est saine. Les deux cas ont été testés via l'API Prometheus : série absente avec collecte saine → zéro ; série absente sans collecte saine → résultat vide, donc **No data**. Les trois cartes restent des cumuls depuis le démarrage du service, indépendamment de la période choisie.
+
+La configuration native **Usage** attend sur cette installation des noms de métriques avec suffixe `_total` et une dimension `user`, absents des compteurs utilisés par la démo. Le tableau natif n'a pas été modifié. La [fiche de lecture du dashboard](LIRE-LE-DASHBOARD.md) décrit cette limite, les ajouts du kit et la procédure pour produire de nouveaux appels avant une présentation.

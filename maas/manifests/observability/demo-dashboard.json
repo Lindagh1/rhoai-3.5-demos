@@ -13,7 +13,7 @@
     "config": {
       "display": {
         "name": "MaaS démo",
-        "description": "Compteurs réels par souscription et modèle. Totaux depuis le redémarrage de Limitador ; pas une facture."
+        "description": "Démo CPU : comptage réel des appels et tokens ; réponses simulées. Totaux depuis le démarrage de Limitador, pas une facture."
       },
       "duration": "1h",
       "layouts": [
@@ -21,7 +21,7 @@
           "kind": "Grid",
           "spec": {
             "display": {
-              "title": "Consommation MaaS réelle",
+              "title": "Consommation MaaS — réponses simulées sur CPU",
               "collapse": {
                 "open": true
               }
@@ -72,8 +72,8 @@
           "kind": "Panel",
           "spec": {
             "display": {
-              "name": "Tokens consommés",
-              "description": "Source : Limitador, métriques collectées par Prometheus. Les compteurs sont réinitialisés au redémarrage."
+              "name": "Tokens consommés (quota normal)",
+              "description": "Compteur de la souscription demo-quota depuis le démarrage de Limitador. Le sélecteur de période ne transforme pas ce total en nombre sur la période. Zéro avant le premier appel si la collecte fonctionne ; No data si la série et la collecte sont absentes."
             },
             "plugin": {
               "kind": "StatChart",
@@ -97,7 +97,7 @@
                         "kind": "PrometheusDatasource",
                         "name": "data-science-prometheus-datasource"
                       },
-                      "query": "sum(authorized_hits{subscription=\"demo-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"})",
+                      "query": "sum(authorized_hits{subscription=\"demo-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"}) or (0 * max(up{job=\"redhat-ods-monitoring/kuadrant-limitador-monitor-rhobs\"} == 1))",
                       "seriesNameFormat": "Tokens"
                     }
                   }
@@ -110,8 +110,8 @@
           "kind": "Panel",
           "spec": {
             "display": {
-              "name": "Appels autorisés",
-              "description": "Source : Limitador, métriques collectées par Prometheus. Les compteurs sont réinitialisés au redémarrage."
+              "name": "Appels autorisés (quota normal)",
+              "description": "Compteur de la souscription demo-quota depuis le démarrage de Limitador. Le sélecteur de période ne transforme pas ce total en nombre sur la période. Zéro avant le premier appel si la collecte fonctionne ; No data si la série et la collecte sont absentes."
             },
             "plugin": {
               "kind": "StatChart",
@@ -135,7 +135,7 @@
                         "kind": "PrometheusDatasource",
                         "name": "data-science-prometheus-datasource"
                       },
-                      "query": "sum(authorized_calls{subscription=\"demo-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"})",
+                      "query": "sum(authorized_calls{subscription=\"demo-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"}) or (0 * max(up{job=\"redhat-ods-monitoring/kuadrant-limitador-monitor-rhobs\"} == 1))",
                       "seriesNameFormat": "Requests"
                     }
                   }
@@ -148,8 +148,8 @@
           "kind": "Panel",
           "spec": {
             "display": {
-              "name": "Appels limités (petit quota)",
-              "description": "Source : Limitador, métriques collectées par Prometheus. Les compteurs sont réinitialisés au redémarrage."
+              "name": "Appels refusés (petit quota)",
+              "description": "Compteur de la souscription demo-low-quota depuis le démarrage de Limitador. Le sélecteur de période ne transforme pas ce total en nombre sur la période. Zéro avant le premier appel si la collecte fonctionne ; No data si la série et la collecte sont absentes."
             },
             "plugin": {
               "kind": "StatChart",
@@ -173,7 +173,7 @@
                         "kind": "PrometheusDatasource",
                         "name": "data-science-prometheus-datasource"
                       },
-                      "query": "sum(limited_calls{subscription=\"demo-low-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"})",
+                      "query": "sum(limited_calls{subscription=\"demo-low-quota\",limitador_namespace=\"maas-demo/demo-llm-kserve-route\"}) or (0 * max(up{job=\"redhat-ods-monitoring/kuadrant-limitador-monitor-rhobs\"} == 1))",
                       "seriesNameFormat": "Errors"
                     }
                   }
@@ -187,7 +187,7 @@
           "spec": {
             "display": {
               "name": "Tokens par souscription sur 5 minutes",
-              "description": "Source : Limitador, métriques collectées par Prometheus. Les compteurs sont réinitialisés au redémarrage."
+              "description": "Augmentation estimée par Prometheus sur les 5 minutes précédentes, par souscription. La première valeur après création d’une série ne permet pas de reconstruire les appels antérieurs à la collecte. Le nom facebook/opt-125m est celui exposé par le simulateur, pas un modèle GPU entraîné ici."
             },
             "plugin": {
               "kind": "TimeSeriesChart",

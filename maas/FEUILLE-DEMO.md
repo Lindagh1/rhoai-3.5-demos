@@ -67,6 +67,8 @@ make usage
 
 Le tableau **MaaS démo** est une extension Perses fournie par le dépôt. Les compteurs proviennent de la plateforme ; en mode simulé, les nombres de tokens viennent des réponses du simulateur. Montrer la variation observée, sans promettre une valeur fixe. **No data** signifie qu’aucune série n’est encore disponible, pas forcément zéro appel.
 
+Choisir **Last 30 minutes** pour mieux voir la variation. Les deux premiers compteurs concernent le quota normal ; le troisième concerne les refus du petit quota. Ils cumulent depuis le démarrage de Limitador. La [fiche de lecture du dashboard](../docs/LIRE-LE-DASHBOARD.md) explique les onglets natifs, cet ajout et la différence entre zéro et **No data**.
+
 ## Bonus : montrer les limites
 
 **Petit quota — dépassement HTTP 429 :**
